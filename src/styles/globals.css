@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500&display=swap');
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-montserrat: 'Montserrat', system-ui, sans-serif;
+
+  --color-ivoire:     #F7F3EC;
+  --color-parchemin:  #EDE7DA;
+  --color-lin:        #D9CFBE;
+  --color-or:         #C9A84C;
+  --color-or-clair:   #E8C97A;
+  --color-or-profond: #A07A2E;
+  --color-bordeaux:   #6B1E3A;
+  --color-encre:      #1A1410;
+  --color-gris:       #8C8275;
+}
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-ivoire);
+  color: var(--color-encre);
+  font-family: var(--font-montserrat);
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── Curseur Custom ─── */
+.cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-or);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-or);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+  opacity: 0.6;
+}
+
+.cursor-ring.hovering {
+  width: 56px;
+  height: 56px;
+  opacity: 1;
+  background: rgba(216, 160, 6, 0.08);
+}
+
+/* ─── Texture Grain ─── */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* ─── Typographie ─── */
+.font-serif { font-family: var(--font-cormorant); }
+.font-sans  { font-family: var(--font-montserrat); }
+
+.text-label {
+  font-family: var(--font-montserrat);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.text-label-lg {
+  font-family: var(--font-montserrat);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ─── Ligne décorative or ─── */
+.gold-line {
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--color-or);
+  vertical-align: middle;
+}
+
+/* ─── Boutons ─── */
+.btn-or {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 2rem;
+  border: 1px solid var(--color-or);
+  color: var(--color-or);
+  font-family: var(--font-montserrat);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: none;
+  transition: all 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-or::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-or);
+  transform: translateY(101%);
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.btn-or:hover::before { transform: translateY(0); }
+.btn-or:hover { color: var(--color-ivoire); }
+.btn-or span { position: relative; z-index: 1; }
+.btn-or svg  { position: relative; z-index: 1; transition: transform 0.3s ease; }
+.btn-or:hover svg { transform: translateX(4px); }
+
+.btn-encre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 2rem;
+  background: var(--color-encre);
+  color: var(--color-ivoire);
+  font-family: var(--font-montserrat);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.btn-encre:hover { background: var(--color-encre-soft); }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-parchemin); }
+::-webkit-scrollbar-thumb { background: var(--color-or); border-radius: 2px; }
+
+/* ─── Sélection de texte ─── */
+::selection {
+  background: var(--color-or);
+  color: var(--color-ivoire);
+}
+
+/* ─── Reveal Animation ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+
+/* ─── Marquee ─── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── Image Hover ─── */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img,
+.img-zoom .img-inner {
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.img-zoom:hover img,
+.img-zoom:hover .img-inner {
+  transform: scale(1.06);
+}
+
+/* ─── Divider ─── */
+.divider-or {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-or), transparent);
+}
+
+/* ─── Badge ─── */
+.badge-or {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--color-or);
+  color: var(--color-ivoire);
+  font-family: var(--font-montserrat);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ─── Input ─── */
+.input-luxury {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-lin);
+  color: var(--color-encre);
+  font-family: var(--font-montserrat);
+  font-size: 0.85rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.input-luxury:focus {
+  border-bottom-color: var(--color-or);
+}
+
+.input-luxury::placeholder {
+  color: var(--color-gris);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
