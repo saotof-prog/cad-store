@@ -36,7 +36,10 @@ body {
   font-family: var(--font-montserrat);
   font-weight: 300;
   overflow-x: hidden;
-  cursor: none;
+}
+
+@media (hover: hover) {
+  body { cursor: none; }
 }
 
 /* ─── Curseur Custom ─── */

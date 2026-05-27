@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-export function CustomCursor() {
+function CursorInner() {
   const dotRef  = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
   const [hovering, setHovering] = useState(false)
@@ -61,4 +61,10 @@ export function CustomCursor() {
       </div>
     </>
   )
+}
+
+export function CustomCursor() {
+  const [isTouch] = useState(() => typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0))
+  if (isTouch) return null
+  return <CursorInner />
 }
