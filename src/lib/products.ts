@@ -33,7 +33,7 @@ export const products: Product[] = [
     category: 'chemises',
     price: 6000,
     currency: 'FCFA',
-    images: ['/images/products/chemise-fleurie.jpg'],
+    images: ['/images/products/Chemise-fleurie-satin.jpg'],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     description: 'Chemise en satin doux, motif floral élégant. Col italien, coupe droite.',
     isFeatured: true,
