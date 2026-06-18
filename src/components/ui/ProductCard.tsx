@@ -53,13 +53,13 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           {/* Badges */}
           <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
             {(product.badge || product.isNew) && (
-              <span className="badge-or text-[9px]">{product.isNew ? 'Nouveau' : product.badge}</span>
+              <span className="badge-or text-[10px] sm:text-[9px]">{product.isNew ? 'Nouveau' : product.badge}</span>
             )}
             {isOutOfStock && (
-              <span className="badge-or text-[9px]" style={{ background: '#6B1E3A' }}>Rupture</span>
+              <span className="badge-or text-[10px] sm:text-[9px]" style={{ background: '#6B1E3A' }}>Rupture</span>
             )}
             {stockStatus === 'low' && (
-              <span className="badge-or text-[9px]" style={{ background: '#A07A2E', color: '#F7F3EC' }}>
+              <span className="badge-or text-[10px] sm:text-[9px]" style={{ background: '#A07A2E', color: '#F7F3EC' }}>
                 Bientôt épuisé
               </span>
             )}
@@ -69,7 +69,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           <button
             onClick={handleWishlist}
             aria-label={inWishlist ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-            className="absolute top-4 right-4 z-10 p-2 bg-ivoire/80 backdrop-blur-sm hover:bg-ivoire transition-all duration-300"
+            className="absolute top-4 right-4 z-10 p-2.5 bg-ivoire/80 backdrop-blur-sm hover:bg-ivoire transition-all duration-300"
           >
             <Heart
               size={14}
@@ -122,13 +122,13 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             disabled={isOutOfStock}
             aria-label={isOutOfStock ? 'Indisponible' : 'Ajouter au panier'}
             className={clsx(
-              'lg:hidden p-2.5 border transition-all duration-300 flex-shrink-0',
+              'lg:hidden p-3 border transition-all duration-300 flex-shrink-0',
               isOutOfStock
                 ? 'border-gris/30 text-gris/50 cursor-not-allowed'
                 : added ? 'bg-bordeaux border-bordeaux text-ivoire' : 'border-lin text-encre/60 hover:border-or hover:text-or'
             )}
           >
-            {isOutOfStock ? <AlertTriangle size={14} /> : added ? <span className="text-[9px] font-sans font-medium">✓</span> : <ShoppingBag size={14} />}
+            {isOutOfStock ? <AlertTriangle size={14} /> : added ? <span className="text-[10px] sm:text-[9px] font-sans font-medium">✓</span> : <ShoppingBag size={14} />}
           </button>
         </div>
         <div className="flex items-center justify-between mt-3">
@@ -136,7 +136,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             <p className="font-serif text-or text-lg">{formatPrice(product.price)}</p>
             {stockLabel && (
               <p className={clsx(
-                'text-[9px] font-sans font-medium uppercase tracking-widest mt-1',
+                'text-[10px] sm:text-[9px] font-sans font-medium uppercase tracking-widest mt-1',
                 isOutOfStock ? 'text-bordeaux' : 'text-or-profond'
               )}>
                 {stockLabel}
@@ -149,14 +149,14 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
                 <button key={size}
                   onClick={(e) => { e.preventDefault(); setSelectedSize(size) }}
                   className={clsx(
-                    'w-7 h-7 text-[9px] font-sans border transition-all duration-200',
+                    'w-9 h-9 sm:w-7 sm:h-7 text-[10px] sm:text-[9px] font-sans border transition-all duration-200',
                     selectedSize === size ? 'border-or bg-or text-ivoire' : 'border-lin text-gris hover:border-encre'
                   )}>
                   {size}
                 </button>
               ))}
               {product.sizes.length > 4 && (
-                <span className="w-7 h-7 flex items-center justify-center text-[9px] text-gris border border-lin">
+                <span className="w-9 h-9 sm:w-7 sm:h-7 flex items-center justify-center text-[10px] sm:text-[9px] text-gris border border-lin">
                   +{product.sizes.length - 4}
                 </span>
               )}

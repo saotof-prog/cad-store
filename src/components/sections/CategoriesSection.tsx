@@ -61,7 +61,7 @@ export function CategoriesSection() {
               <h3 className="font-serif text-ivoire text-4xl lg:text-5xl font-light leading-none">{categories[0].label}</h3>
               <p className="font-serif text-or italic text-xl mt-1">{categories[0].sub}</p>
               <p className="font-sans text-ivoire/60 text-xs font-light mt-4 leading-relaxed max-w-[200px]">{categories[0].desc}</p>
-              <div className="flex items-center gap-2 mt-6 text-label text-or opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <div className="flex items-center gap-2 mt-6 text-label text-or opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-500">
                 Voir la collection <span className="inline-block group-hover:translate-x-1 transition-transform duration-300">→</span>
               </div>
             </div>

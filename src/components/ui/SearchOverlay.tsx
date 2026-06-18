@@ -66,7 +66,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
               placeholder="Rechercher un produit, une catégorie..."
               className="w-full bg-transparent py-5 px-4 font-sans text-sm text-encre font-light outline-none placeholder:text-gris/50"
             />
-            <button onClick={onClose} className="text-gris hover:text-or transition-colors p-1">
+            <button onClick={onClose} className="text-gris hover:text-or transition-colors p-3">
               <X size={18} />
             </button>
           </div>

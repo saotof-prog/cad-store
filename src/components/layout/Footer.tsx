@@ -104,7 +104,7 @@ export function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 border border-ivoire/20 hover:border-or flex items-center justify-center text-label text-ivoire/50 hover:text-or transition-all duration-300"
+                className="w-11 h-11 border border-ivoire/20 hover:border-or flex items-center justify-center text-label text-ivoire/50 hover:text-or transition-all duration-300"
               >
                 {s.name}
               </Link>

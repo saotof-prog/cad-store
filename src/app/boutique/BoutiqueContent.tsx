@@ -48,7 +48,7 @@ export default function BoutiqueContent() {
                 key={cat.id}
                 onClick={() => setActiveCat(cat.id)}
                 className={clsx(
-                  'px-6 py-3 text-[10px] font-sans font-medium tracking-widest uppercase transition-all duration-300',
+                  'px-5 py-4 lg:px-6 lg:py-3 text-[10px] font-sans font-medium tracking-widest uppercase transition-all duration-300',
                   activeCat === cat.id
                     ? 'bg-encre text-ivoire'
                     : 'bg-transparent text-encre/50 border border-lin hover:border-encre/30'

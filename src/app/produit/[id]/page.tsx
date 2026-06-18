@@ -185,7 +185,7 @@ export default function ProduitPage() {
                   ].map(item => (
                     <div key={item.label} className="text-center">
                       <item.icon size={16} className="mx-auto text-or mb-2" />
-                      <span className="text-[9px] font-sans font-medium text-gris uppercase tracking-widest block">
+                      <span className="text-[10px] sm:text-[9px] font-sans font-medium text-gris uppercase tracking-widest block">
                         {item.label}
                       </span>
                     </div>

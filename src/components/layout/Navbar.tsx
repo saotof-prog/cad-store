@@ -147,21 +147,21 @@ export function Navbar() {
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Rechercher"
-              className="text-encre/60 hover:text-or transition-colors"
+              className="text-encre/60 hover:text-or transition-colors p-2.5"
             >
               <Search size={18} />
             </button>
             <Link
               href="/wishlist"
               aria-label="Mes favoris"
-              className="text-encre/60 hover:text-or transition-colors"
+              className="text-encre/60 hover:text-or transition-colors p-2.5"
             >
               <Heart size={18} />
             </Link>
             <button
               onClick={toggleCart}
               aria-label={`Panier — ${count} article${count > 1 ? 's' : ''}`}
-              className="relative text-encre/60 hover:text-or transition-colors"
+              className="relative text-encre/60 hover:text-or transition-colors p-2.5"
             >
               <ShoppingBag size={18} />
               {count > 0 && (
@@ -171,7 +171,7 @@ export function Navbar() {
               )}
             </button>
             <button
-              className="text-encre/70 hover:text-or transition-colors"
+              className="text-encre/70 hover:text-or transition-colors p-2.5"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
             >

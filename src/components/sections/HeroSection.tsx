@@ -12,6 +12,7 @@ export function HeroSection() {
   useEffect(() => {
     const onScroll = () => {
       if (!bgRef.current) return
+      if (window.innerWidth < 768) return
       bgRef.current.style.transform = `translateY(${window.scrollY * 0.35}px)`
     }
     window.addEventListener('scroll', onScroll, { passive: true })

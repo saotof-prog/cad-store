@@ -76,7 +76,7 @@ export function CartPanel() {
           </div>
           <button
             onClick={toggleCart}
-            className="text-encre/40 hover:text-or transition-colors duration-300 p-1"
+            className="text-encre/40 hover:text-or transition-colors duration-300 p-3"
             aria-label="Fermer le panier"
           >
             <X size={20} />
@@ -127,21 +127,21 @@ export function CartPanel() {
                       <div className="flex items-center gap-3 border border-lin">
                         <button
                           onClick={() => updateQuantity(item.product.id, item.size, item.quantity - 1)}
-                          className="px-3 py-1 text-encre/60 hover:text-or transition-colors"
+                          className="p-3 text-encre/60 hover:text-or transition-colors"
                         >
                           <Minus size={12} />
                         </button>
-                        <span className="font-sans text-sm w-4 text-center">{item.quantity}</span>
+                        <span className="font-sans text-sm w-6 text-center">{item.quantity}</span>
                         <button
                           onClick={() => updateQuantity(item.product.id, item.size, item.quantity + 1)}
-                          className="px-3 py-1 text-encre/60 hover:text-or transition-colors"
+                          className="p-3 text-encre/60 hover:text-or transition-colors"
                         >
                           <Plus size={12} />
                         </button>
                       </div>
                       <button
                         onClick={() => removeFromCart(item.product.id, item.size)}
-                        className="text-label text-gris hover:text-bordeaux transition-colors"
+                        className="text-label text-gris hover:text-bordeaux transition-colors py-2 px-3"
                       >
                         Retirer
                       </button>
