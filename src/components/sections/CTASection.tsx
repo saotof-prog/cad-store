@@ -1,24 +1,63 @@
 'use client'
 
-import { useState } from 'react'
-import { MessageCircle, ArrowRight, MapPin, Phone } from 'lucide-react'
+import { useState, useCallback } from 'react'
+import { MessageCircle, ArrowRight, MapPin, Phone, CheckCircle, AlertCircle } from 'lucide-react'
+import { clsx } from 'clsx'
 
 export function CTASection() {
+  const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
-  const [sent, setSent]   = useState(false)
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
 
-  const handleNewsletter = (e: React.FormEvent) => {
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '221775844772'
+  const contactAddress = process.env.NEXT_PUBLIC_CONTACT_ADDRESS || 'Campus 2, Cantine Gris'
+  const contactLocation = process.env.NEXT_PUBLIC_CONTACT_LOCATION || 'À gauche du Pavillon D'
+  const contactCity = process.env.NEXT_PUBLIC_CONTACT_CITY || 'Bambey, Diourbel'
+  const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || '+221 77 584 47 72'
+
+  const handleNewsletter = useCallback(async (e: React.FormEvent) => {
     e.preventDefault()
     if (!email) return
-    setSent(true)
-    setEmail('')
-    setTimeout(() => setSent(false), 3000)
-  }
 
-  const openWhatsApp = () => {
+    // Validation email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(email)) {
+      setErrorMsg('Veuillez entrer une adresse email valide')
+      setStatus('error')
+      return
+    }
+
+    setStatus('loading')
+    setErrorMsg('')
+
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: firstName, email }),
+      })
+
+      if (!res.ok) {
+        const data = await res.json()
+        throw new Error(data.error || 'Erreur lors de l\'inscription')
+      }
+
+      setStatus('success')
+      setFirstName('')
+      setEmail('')
+      setTimeout(() => setStatus('idle'), 4000)
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Une erreur est survenue')
+      setStatus('error')
+      setTimeout(() => setStatus('idle'), 3000)
+    }
+  }, [firstName, email])
+
+  const openWhatsApp = useCallback(() => {
     const msg = encodeURIComponent("Bonjour CAD 👋\n\nJe souhaite en savoir plus sur vos collections.\nPouvez-vous m'aider ?")
-    window.open(`https://wa.me/221775844772?text=${msg}`, '_blank')
-  }
+    window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank')
+  }, [whatsappNumber])
 
   return (
     <section className="bg-encre py-24 lg:py-32 relative overflow-hidden">
@@ -51,13 +90,13 @@ export function CTASection() {
               <div className="flex items-start gap-4">
                 <MapPin size={16} className="text-or mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="font-sans text-ivoire/70 text-sm font-light">Campus 2, Cantine Gris</p>
-                  <p className="font-sans text-ivoire/40 text-xs font-light mt-0.5">À gauche du Pavillon D · Bambey, Diourbel</p>
+                  <p className="font-sans text-ivoire/70 text-sm font-light">{contactAddress}</p>
+                  <p className="font-sans text-ivoire/40 text-xs font-light mt-0.5">{contactLocation} · {contactCity}</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <Phone size={16} className="text-or flex-shrink-0" />
-                <p className="font-sans text-ivoire/70 text-sm font-light">+221 77 584 47 72</p>
+                <p className="font-sans text-ivoire/70 text-sm font-light">{contactPhone}</p>
               </div>
             </div>
           </div>
@@ -76,15 +115,17 @@ export function CTASection() {
               Soyez le premier informé de nos nouvelles arrivées et promotions.
             </p>
 
-            {sent ? (
+            {status === 'success' ? (
               <div className="border border-or/30 p-6 text-center">
-                <p className="font-serif text-or text-xl font-light italic">Merci !</p>
+                <CheckCircle size={24} className="text-or mx-auto mb-3" />
+                <p className="font-serif text-or text-xl font-light italic">Merci {firstName || '!'}</p>
                 <p className="text-label text-ivoire/40 mt-2">Vous êtes abonné à la newsletter CAD.</p>
               </div>
             ) : (
               <form onSubmit={handleNewsletter} className="space-y-4">
                 <div className="border-b border-ivoire/20 focus-within:border-or transition-colors duration-300">
-                  <input type="text" placeholder="Votre prénom"
+                  <input type="text" value={firstName} onChange={e => setFirstName(e.target.value)}
+                    placeholder="Votre prénom"
                     className="w-full bg-transparent py-3 px-0 font-sans text-ivoire text-sm font-light placeholder-ivoire/30 outline-none" />
                 </div>
                 <div className="border-b border-ivoire/20 focus-within:border-or transition-colors duration-300">
@@ -92,8 +133,18 @@ export function CTASection() {
                     placeholder="Votre adresse email" required
                     className="w-full bg-transparent py-3 px-0 font-sans text-ivoire text-sm font-light placeholder-ivoire/30 outline-none" />
                 </div>
-                <button type="submit" className="btn-or w-full justify-center mt-6">
-                  <span>S&rsquo;abonner</span>
+                {status === 'error' && (
+                  <div className="flex items-center gap-2 text-bordeaux text-xs mt-2">
+                    <AlertCircle size={12} />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+                <button type="submit" disabled={status === 'loading'}
+                  className={clsx(
+                    'btn-or w-full justify-center mt-6 transition-all',
+                    status === 'loading' && 'opacity-50 pointer-events-none'
+                  )}>
+                  <span>{status === 'loading' ? 'Envoi...' : 'S\'abonner'}</span>
                   <ArrowRight size={14} />
                 </button>
                 <p className="text-label text-ivoire/20 text-center mt-3">Confidentialité garantie · Désabonnement libre</p>
@@ -104,9 +155,9 @@ export function CTASection() {
               <p className="text-label text-ivoire/30 mb-5">Suivez-nous</p>
               <div className="flex gap-4">
                 {[
-                  { name: 'Facebook',  url: 'https://facebook.com/Leonmackfaye' },
-                  { name: 'Instagram', url: 'https://instagram.com/Leonmackfaye' },
-                  { name: 'TikTok',    url: 'https://tiktok.com/@Leonmackfaye' },
+                  { name: 'Facebook',  url: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || '#' },
+                  { name: 'Instagram', url: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || '#' },
+                  { name: 'TikTok',    url: process.env.NEXT_PUBLIC_SOCIAL_TIKTOK || '#' },
                 ].map(s => (
                   <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer"
                     className="group flex flex-col p-4 border border-ivoire/10 hover:border-or transition-all duration-300 flex-1">

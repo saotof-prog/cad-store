@@ -8,6 +8,13 @@ export const metadata: Metadata = {
 }
 
 export default function ContactPage() {
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '221775844772'
+  const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || '+221 77 584 47 72'
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'contact@campusaccoutrement.com'
+  const contactAddress = process.env.NEXT_PUBLIC_CONTACT_ADDRESS || 'Campus 2, Cantine Gris'
+  const contactLocation = process.env.NEXT_PUBLIC_CONTACT_LOCATION || 'À gauche du Pavillon D'
+  const contactCity = process.env.NEXT_PUBLIC_CONTACT_CITY || 'Bambey, Diourbel, Sénégal'
+
   return (
     <>
       <section className="pt-40 pb-16 bg-encre">
@@ -39,9 +46,9 @@ export default function ContactPage() {
                   <div>
                     <p className="font-sans text-sm font-medium text-encre uppercase tracking-widest mb-1">Adresse</p>
                     <p className="font-serif text-lg text-gris">
-                      Campus 2, Cantine Gris<br />
-                      À gauche du Pavillon D<br />
-                      Bambey, Diourbel, Sénégal
+                      {contactAddress}<br />
+                      {contactLocation}<br />
+                      {contactCity}
                     </p>
                   </div>
                 </div>
@@ -50,8 +57,8 @@ export default function ContactPage() {
                   <Phone size={18} className="text-or flex-shrink-0 mt-1" />
                   <div>
                     <p className="font-sans text-sm font-medium text-encre uppercase tracking-widest mb-1">Téléphone</p>
-                    <a href="tel:+221775844772" className="font-serif text-lg text-gris hover:text-or transition-colors">
-                      +221 77 584 47 72
+                    <a href={`tel:+221${whatsappNumber}`} className="font-serif text-lg text-gris hover:text-or transition-colors">
+                      {contactPhone}
                     </a>
                   </div>
                 </div>
@@ -71,8 +78,8 @@ export default function ContactPage() {
                   <Mail size={18} className="text-or flex-shrink-0 mt-1" />
                   <div>
                     <p className="font-sans text-sm font-medium text-encre uppercase tracking-widest mb-1">Email</p>
-                    <a href="mailto:contact@campusaccoutrement.com" className="font-serif text-lg text-gris hover:text-or transition-colors">
-                      contact@campusaccoutrement.com
+                    <a href={`mailto:${contactEmail}`} className="font-serif text-lg text-gris hover:text-or transition-colors">
+                      {contactEmail}
                     </a>
                   </div>
                 </div>
@@ -80,7 +87,7 @@ export default function ContactPage() {
 
               <div className="mt-12">
                 <a
-                  href="https://wa.me/221775844772"
+                  href={`https://wa.me/${whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-or"
@@ -97,11 +104,11 @@ export default function ContactPage() {
               <div className="relative z-10 bg-encre aspect-[4/3] flex items-center justify-center">
                 <div className="text-center p-8">
                   <MapPin size={40} className="text-or/40 mx-auto mb-4" />
-                  <p className="font-serif text-or text-xl font-light italic">Campus 2, Bambey</p>
+                  <p className="font-serif text-or text-xl font-light italic">{contactAddress}</p>
                   <div className="divider-or my-6" />
                   <p className="font-serif text-ivoire/40 text-sm">
-                    À gauche du Pavillon D<br />
-                    Cantine Gris
+                    {contactLocation}<br />
+                    {contactAddress}
                   </p>
                 </div>
               </div>

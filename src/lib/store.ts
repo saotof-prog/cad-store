@@ -33,6 +33,11 @@ interface StoreState {
   cartTotal: () => number
   cartCount: () => number
 
+  // Wishlist
+  wishlist: string[]
+  toggleWishlist: (productId: string) => void
+  isInWishlist: (productId: string) => boolean
+
   // UI
   isMenuOpen: boolean
   toggleMenu: () => void
@@ -47,6 +52,18 @@ export const useStore = create<StoreState>()(
       isCartOpen: false,
       isMenuOpen: false,
       activeCategory: 'tout',
+      wishlist: [],
+
+      toggleWishlist: (productId) => {
+        const wishlist = get().wishlist
+        set({
+          wishlist: wishlist.includes(productId)
+            ? wishlist.filter(id => id !== productId)
+            : [...wishlist, productId]
+        })
+      },
+
+      isInWishlist: (productId) => get().wishlist.includes(productId),
 
       addToCart: (product, size) => {
         const cart = get().cart
@@ -107,7 +124,7 @@ export const useStore = create<StoreState>()(
     }),
     {
       name: 'cad-store',
-      partialize: state => ({ cart: state.cart }),
+      partialize: state => ({ cart: state.cart, wishlist: state.wishlist }),
     }
   )
 )

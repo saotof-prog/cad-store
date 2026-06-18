@@ -3,6 +3,10 @@ import Image from 'next/image'
 
 export function Footer() {
   const year = new Date().getFullYear()
+  const contactAddress = process.env.NEXT_PUBLIC_CONTACT_ADDRESS || 'Campus 2, Cantine Gris'
+  const contactLocation = process.env.NEXT_PUBLIC_CONTACT_LOCATION || 'À gauche du Pavillon D'
+  const contactCity = process.env.NEXT_PUBLIC_CONTACT_CITY || 'Bambey, Diourbel, Sénégal'
+  const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || '+221 77 584 47 72'
 
   return (
     <footer className="bg-encre text-ivoire">
@@ -79,21 +83,21 @@ export function Footer() {
           <h3 className="text-label text-or mb-6">Nous trouver</h3>
           <address className="not-italic space-y-4">
             <p className="font-serif text-lg font-light text-ivoire/60 leading-relaxed">
-              Campus 2, Cantine Gris<br />
-              À gauche du Pavillon D<br />
-              Bambey, Diourbel, Sénégal
+              {contactAddress}<br />
+              {contactLocation}<br />
+              {contactCity}
             </p>
             <p className="font-serif text-lg font-light text-ivoire/60">
-              +221 77 584 47 72
+              {contactPhone}
             </p>
           </address>
 
           {/* Réseaux */}
           <div className="flex gap-4 mt-8">
             {[
-              { name: 'FB',  href: 'https://facebook.com/Leonmackfaye' },
-              { name: 'IG',  href: 'https://instagram.com/Leonmackfaye' },
-              { name: 'TK',  href: 'https://tiktok.com/@Leonmackfaye' },
+              { name: 'FB',  href: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || '#' },
+              { name: 'IG',  href: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || '#' },
+              { name: 'TK',  href: process.env.NEXT_PUBLIC_SOCIAL_TIKTOK || '#' },
             ].map(s => (
               <Link
                 key={s.name}

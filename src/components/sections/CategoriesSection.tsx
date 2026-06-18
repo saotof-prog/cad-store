@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
+import { useReveal } from '@/lib/useReveal'
 
 const categoryImages: Record<string, string> = {
   costumes:    '/images/costumes%20et%20vestes/01e505203c5e22c50f028fb6d88ec17c.jpg',
@@ -21,24 +21,7 @@ const categories = [
 ]
 
 export function CategoriesSection() {
-  const sectionRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll('.reveal').forEach((el, i) => {
-              setTimeout(() => el.classList.add('visible'), i * 100)
-            })
-          }
-        })
-      },
-      { threshold: 0.1 }
-    )
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
-  }, [])
+  const sectionRef = useReveal(0.1)
 
   return (
     <section ref={sectionRef} className="py-24 lg:py-32 bg-ivoire">

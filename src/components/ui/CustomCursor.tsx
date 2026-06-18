@@ -65,6 +65,9 @@ function CursorInner() {
 
 export function CustomCursor() {
   const [isTouch] = useState(() => typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0))
-  if (isTouch) return null
+  const [isFirefox] = useState(() => typeof window !== 'undefined' && navigator.userAgent.includes('Firefox'))
+  // Ne pas afficher sur touch, Firefox (causes des problèmes de performance), ou petite résolution
+  if (isTouch || isFirefox || (typeof window !== 'undefined' && window.innerWidth < 768)) return null
+
   return <CursorInner />
 }

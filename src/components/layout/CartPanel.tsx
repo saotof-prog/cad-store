@@ -7,7 +7,7 @@ import { useStore } from '@/lib/store'
 import { formatPrice } from '@/lib/products'
 import { clsx } from 'clsx'
 
-const WHATSAPP_NUMBER = '221775844772'
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '221775844772'
 
 export function CartPanel() {
   const { cart, isCartOpen, toggleCart, removeFromCart, updateQuantity, cartTotal, cartCount } = useStore()

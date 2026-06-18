@@ -1,38 +1,22 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { products, categories } from '@/lib/products'
 import { ProductCard } from '@/components/ui/ProductCard'
+import { useReveal } from '@/lib/useReveal'
 import { clsx } from 'clsx'
 
 export default function BoutiqueContent() {
   const searchParams = useSearchParams()
   const initialCat = searchParams.get('cat') || 'tout'
   const [activeCat, setActiveCat] = useState(initialCat)
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useReveal()
 
   useEffect(() => {
     const cat = searchParams.get('cat')
     if (cat) setActiveCat(cat)
   }, [searchParams])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll('.reveal').forEach((el, i) => {
-              setTimeout(() => el.classList.add('visible'), i * 80)
-            })
-          }
-        })
-      },
-      { threshold: 0.05 }
-    )
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
-  }, [activeCat])
 
   const filtered = activeCat === 'tout'
     ? products
