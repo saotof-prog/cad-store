@@ -13,6 +13,13 @@ export interface Product {
   badge?: string
   isNew?: boolean
   isFeatured?: boolean
+  stock?: number
+}
+
+export const LOW_STOCK_THRESHOLD = 5
+
+export interface StockOverride {
+  [productId: string]: number
 }
 
 export interface CartItem {
@@ -22,6 +29,11 @@ export interface CartItem {
 }
 
 interface StoreState {
+  // Admin auth
+  isAdmin: boolean
+  adminLogin: (password: string) => boolean
+  adminLogout: () => void
+
   // Cart
   cart: CartItem[]
   isCartOpen: boolean
@@ -38,6 +50,11 @@ interface StoreState {
   toggleWishlist: (productId: string) => void
   isInWishlist: (productId: string) => boolean
 
+  // Stock management
+  stockOverrides: StockOverride
+  setProductStock: (productId: string, stock: number) => void
+  resetStock: () => void
+
   // UI
   isMenuOpen: boolean
   toggleMenu: () => void
@@ -53,6 +70,16 @@ export const useStore = create<StoreState>()(
       isMenuOpen: false,
       activeCategory: 'tout',
       wishlist: [],
+      stockOverrides: {},
+      isAdmin: false,
+
+      adminLogin: (password) => {
+        const valid = password === (process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'admin123')
+        if (valid) set({ isAdmin: true })
+        return valid
+      },
+
+      adminLogout: () => set({ isAdmin: false }),
 
       toggleWishlist: (productId) => {
         const wishlist = get().wishlist
@@ -64,6 +91,14 @@ export const useStore = create<StoreState>()(
       },
 
       isInWishlist: (productId) => get().wishlist.includes(productId),
+
+      setProductStock: (productId, stock) => {
+        set({
+          stockOverrides: { ...get().stockOverrides, [productId]: stock }
+        })
+      },
+
+      resetStock: () => set({ stockOverrides: {} }),
 
       addToCart: (product, size) => {
         const cart = get().cart
@@ -124,7 +159,7 @@ export const useStore = create<StoreState>()(
     }),
     {
       name: 'cad-store',
-      partialize: state => ({ cart: state.cart, wishlist: state.wishlist }),
+      partialize: state => ({ cart: state.cart, wishlist: state.wishlist, stockOverrides: state.stockOverrides, isAdmin: state.isAdmin }),
     }
   )
 )

@@ -6,6 +6,10 @@ import Link from 'next/link'
 import { ShoppingBag, Search, Menu, X, Heart } from 'lucide-react'
 import { useStore } from '@/lib/store'
 import { SearchOverlay } from '@/components/ui/SearchOverlay'
+
+declare global {
+  interface Window { __goToAdmin?: () => void }
+}
 import { clsx } from 'clsx'
 
 const navLinks = [
@@ -68,8 +72,22 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Logo — centré */}
-          <Link href="/" className="flex-shrink-0 mx-auto lg:mx-0">
+          {/* Logo — centré / 5 taps = admin (mobile & desktop) */}
+          <Link href="/" className="flex-shrink-0 mx-auto lg:mx-0"
+            onClick={(e) => {
+              const key = 'cad-taps'
+              const now = Date.now()
+              const times = JSON.parse(sessionStorage.getItem(key) || '[]')
+              const recent = times.filter((t: number) => now - t < 2000)
+              recent.push(now)
+              sessionStorage.setItem(key, JSON.stringify(recent))
+              if (recent.length >= 5) {
+                sessionStorage.removeItem(key)
+                e.preventDefault()
+                window.__goToAdmin?.()
+              }
+            }}
+          >
             <div className="relative w-[140px] h-[70px]">
               <Image
                 src="/logo/logo-cad.png"

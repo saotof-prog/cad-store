@@ -1,11 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { ShoppingBag, Eye, Heart } from 'lucide-react'
+import { ShoppingBag, Eye, Heart, AlertTriangle } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Product, useStore } from '@/lib/store'
 import { formatPrice } from '@/lib/products'
+import { getEffectiveStock, getStockStatus, getStockLabel } from '@/lib/stock'
 import { clsx } from 'clsx'
 
 interface ProductCardProps {
@@ -16,11 +17,17 @@ interface ProductCardProps {
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const [selectedSize, setSelectedSize] = useState<string | undefined>(product.sizes?.[0])
   const [added, setAdded] = useState(false)
-  const { addToCart, toggleWishlist, isInWishlist } = useStore()
+  const { addToCart, toggleWishlist, isInWishlist, stockOverrides } = useStore()
   const inWishlist = isInWishlist(product.id)
+
+  const stock = getEffectiveStock(product.id, stockOverrides)
+  const stockStatus = getStockStatus(stock)
+  const stockLabel = getStockLabel(stock)
+  const isOutOfStock = stockStatus === 'out'
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault()
+    if (isOutOfStock) return
     addToCart(product, selectedSize)
     setAdded(true)
     setTimeout(() => setAdded(false), 1800)
@@ -43,11 +50,20 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
           />
-          {(product.badge || product.isNew) && (
-            <div className="absolute top-4 left-4 z-10">
+          {/* Badges */}
+          <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
+            {(product.badge || product.isNew) && (
               <span className="badge-or text-[9px]">{product.isNew ? 'Nouveau' : product.badge}</span>
-            </div>
-          )}
+            )}
+            {isOutOfStock && (
+              <span className="badge-or text-[9px]" style={{ background: '#6B1E3A' }}>Rupture</span>
+            )}
+            {stockStatus === 'low' && (
+              <span className="badge-or text-[9px]" style={{ background: '#A07A2E', color: '#F7F3EC' }}>
+                Bientôt épuisé
+              </span>
+            )}
+          </div>
 
           {/* Wishlist button — always visible */}
           <button
@@ -68,12 +84,15 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           <div className="absolute inset-0 bg-encre/0 group-hover:bg-encre/20 transition-all duration-500 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 max-lg:hidden">
             <div className="flex gap-2">
               <button onClick={handleAdd}
+                disabled={isOutOfStock}
                 className={clsx(
                   'flex items-center gap-2 px-5 py-3 text-[10px] font-sans font-medium tracking-widest uppercase transition-all duration-300',
-                  added ? 'bg-bordeaux text-ivoire' : 'bg-ivoire text-encre hover:bg-or hover:text-ivoire'
+                  isOutOfStock
+                    ? 'bg-gris/20 text-gris cursor-not-allowed'
+                    : added ? 'bg-bordeaux text-ivoire' : 'bg-ivoire text-encre hover:bg-or hover:text-ivoire'
                 )}>
-                <ShoppingBag size={12} />
-                {added ? 'Ajouté ✓' : 'Ajouter'}
+                {isOutOfStock ? <AlertTriangle size={12} /> : <ShoppingBag size={12} />}
+                {isOutOfStock ? 'Indisponible' : added ? 'Ajouté ✓' : 'Ajouter'}
               </button>
               <Link href={`/produit/${product.id}`}
                 className="bg-ivoire/20 backdrop-blur-sm text-ivoire p-3 hover:bg-ivoire hover:text-encre transition-all duration-300">
@@ -98,19 +117,32 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           <button
             onClick={(e) => {
               e.preventDefault()
-              handleAdd(e as any)
+              if (!isOutOfStock) handleAdd(e as any)
             }}
-            aria-label="Ajouter au panier"
+            disabled={isOutOfStock}
+            aria-label={isOutOfStock ? 'Indisponible' : 'Ajouter au panier'}
             className={clsx(
               'lg:hidden p-2.5 border transition-all duration-300 flex-shrink-0',
-              added ? 'bg-bordeaux border-bordeaux text-ivoire' : 'border-lin text-encre/60 hover:border-or hover:text-or'
+              isOutOfStock
+                ? 'border-gris/30 text-gris/50 cursor-not-allowed'
+                : added ? 'bg-bordeaux border-bordeaux text-ivoire' : 'border-lin text-encre/60 hover:border-or hover:text-or'
             )}
           >
-            {added ? <span className="text-[9px] font-sans font-medium">✓</span> : <ShoppingBag size={14} />}
+            {isOutOfStock ? <AlertTriangle size={14} /> : added ? <span className="text-[9px] font-sans font-medium">✓</span> : <ShoppingBag size={14} />}
           </button>
         </div>
         <div className="flex items-center justify-between mt-3">
-          <p className="font-serif text-or text-lg">{formatPrice(product.price)}</p>
+          <div>
+            <p className="font-serif text-or text-lg">{formatPrice(product.price)}</p>
+            {stockLabel && (
+              <p className={clsx(
+                'text-[9px] font-sans font-medium uppercase tracking-widest mt-1',
+                isOutOfStock ? 'text-bordeaux' : 'text-or-profond'
+              )}>
+                {stockLabel}
+              </p>
+            )}
+          </div>
           {product.sizes && product.sizes.length > 0 && (
             <div className="flex gap-1">
               {product.sizes.slice(0, 4).map(size => (

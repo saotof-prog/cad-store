@@ -12,6 +12,7 @@ export const products: Product[] = [
     description: 'Costume deux pièces coupe slim, tissu chiné premium. Idéal pour les occasions formelles.',
     badge: 'Bestseller',
     isFeatured: true,
+    stock: 0,
   },
   {
     id: 'costume-navy',
@@ -24,6 +25,7 @@ export const products: Product[] = [
     description: 'Costume trois pièces bleu marine, doublure soie, boutons dorés. L\'élégance absolue.',
     isNew: true,
     isFeatured: true,
+    stock: 2,
   },
   {
     id: 'chemise-fleurie',
@@ -35,6 +37,7 @@ export const products: Product[] = [
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     description: 'Chemise en satin doux, motif floral élégant. Col italien, coupe droite.',
     isFeatured: true,
+    stock: 3,
   },
   {
     id: 'chemise-blanche',
@@ -46,6 +49,7 @@ export const products: Product[] = [
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     description: 'Chemise blanche col classique en coton Oxford. La pièce intemporelle.',
     badge: 'Essentiel',
+    stock: 5,
   },
   {
     id: 'oxford-cognac',
@@ -58,6 +62,7 @@ export const products: Product[] = [
     description: 'Chaussure Oxford en cuir pleine fleur cognac. Semelle cuir, finition main.',
     badge: 'Premium',
     isFeatured: true,
+    stock: 8,
   },
   {
     id: 'sneaker-luxury',
@@ -69,6 +74,7 @@ export const products: Product[] = [
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Sneaker haut de gamme, cuir blanc et semelle dorée. Le casual chic redéfini.',
     isNew: true,
+    stock: 12,
   },
   {
     id: 'montre-or',
@@ -80,6 +86,7 @@ export const products: Product[] = [
     description: 'Montre analogique boitier doré, bracelet acier. Mouvement quartz précis.',
     badge: 'Exclusif',
     isFeatured: true,
+    stock: 20,
   },
   {
     id: 'montre-argent',
@@ -90,6 +97,7 @@ export const products: Product[] = [
     images: ['/images/products/montre-argent.jpg'],
     description: 'Montre sportive acier brossé, cadran noir. Élégance quotidienne.',
     isNew: true,
+    stock: 50,
   },
   {
     id: 'ceinture-cuir',
@@ -101,6 +109,7 @@ export const products: Product[] = [
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Ceinture en cuir véritable, boucle dorée.',
     badge: 'Essentiel',
+    stock: 100,
   },
   {
     id: 'cravate-or',
@@ -111,6 +120,7 @@ export const products: Product[] = [
     images: ['/images/products/cravate.jpg'],
     description: 'Cravate en soie tissée, motif or discret.',
     isFeatured: true,
+    stock: 0,
   },
   {
     id: 'pantalon-noir',
@@ -122,6 +132,7 @@ export const products: Product[] = [
     sizes: ['36', '38', '40', '42', '44', '46'],
     description: 'Pantalon slim taille haute, tissu stretch premium.',
     isFeatured: true,
+    stock: 2,
   },
   {
     id: 'pantalon-kaki',
@@ -133,6 +144,7 @@ export const products: Product[] = [
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Chino kaki coupe droite, tissu coton satiné.',
     isNew: true,
+    stock: 3,
   },
   {
     id: 'costumes-101',
@@ -143,6 +155,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/01e505203c5e22c50f028fb6d88ec17c.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Coupe prince de Galles intemporelle, tissu chiné italien. L\'élégance du pouvoir en toute circonstance.',
+    stock: 5,
   },
   {
     id: 'costumes-102',
@@ -153,6 +166,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/1b0fa16f3aca3bec8740bb42e8266c02.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Tailleur bleu nuit à fines rayures, laine vierge peignée. La pièce maîtresse du vestiaire d\'affaires.',
+    stock: 8,
   },
   {
     id: 'costumes-103',
@@ -163,6 +177,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/1e02b0a1d75a29681b02a7ca65cd9700.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Croisé noir absolu, revers satin. Pour les soirées où l\'on ne passe pas inaperçu.',
+    stock: 12,
   },
   {
     id: 'costumes-104',
@@ -173,6 +188,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/5f693fdda8e3439e6b6bc7988f55a9bb.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Slim gris perlé, tissu stretch premium. Le costume moderne qui épouse votre silhouette.',
+    stock: 20,
   },
   {
     id: 'costumes-105',
@@ -183,6 +199,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/6356dfcddd410ec9df43fd52d784dd43.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Marine royal aux boutons dorés, doublure soie. L\'audace discrète d\'un gentleman.',
+    stock: 50,
   },
   {
     id: 'costumes-106',
@@ -193,6 +210,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/6625048f6d5bade3d0c934fb165094ac.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Tweed beige poivre et sel, coupe décontractée. Le chic campagnard réinventé.',
+    stock: 100,
   },
   {
     id: 'costumes-107',
@@ -203,6 +221,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/798c088dfad8398cbb30a77bf4b463d6.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Smoking noir à revers satinés. La distinction absolue pour vos galas.',
+    stock: 0,
   },
   {
     id: 'costumes-108',
@@ -213,6 +232,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/7c32646124af2ff72054877aa1b03ff9.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Trois pièces charbon, gilet assorti. Le retour d\'une élégance d\'un autre temps.',
+    stock: 2,
   },
   {
     id: 'costumes-109',
@@ -223,6 +243,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/c3e16fc771074cd57ec2641165ae47b7.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Coupe italienne camel, tissu léger. Pour l\'homme qui voyage avec style.',
+    stock: 3,
   },
   {
     id: 'costumes-110',
@@ -233,6 +254,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/e7f290fa298f6a600626abba6c65b7ac.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Flanelle gris fer, coupe classique. La fiabilité d\'un costume bien né.',
+    stock: 5,
   },
   {
     id: 'costumes-111',
@@ -243,6 +265,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/e859769c0176da8ad679c55abf0ad4d9.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Lin chenil écru, coupe estivale. La légèreté au service de l\'élégance.',
+    stock: 8,
   },
   {
     id: 'costumes-112',
@@ -253,6 +276,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/ec34dec2215ae07426ccaa7535f158d8.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Boss vintage fumé, patine veloutée. Un caractère qui se bonifie avec le temps.',
+    stock: 12,
   },
   {
     id: 'costumes-113',
@@ -263,6 +287,7 @@ export const products: Product[] = [
     images: ['/images/costumes%20et%20vestes/f981aa163eee382bcb09ee8b2d439858.jpg'],
     sizes: ['38', '40', '42', '44', '46'],
     description: 'Glencheck bleu ardoise, motif traditionnel. L\'alliance parfaite du classique et du moderne.',
+    stock: 20,
   },
   {
     id: 'chemises-114',
@@ -273,6 +298,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/0d8c6f063d9494f833cb1dd96a2dbc51.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Lin blanc cassé, col italien. La chemise essintielle du vestiaire masculin.',
+    stock: 50,
   },
   {
     id: 'chemises-115',
@@ -283,6 +309,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/1ca4a5b1ba71800225c81d307107bc88.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Oxford bleu ciel, boutonnage classique. L\'intemporelle réinventée.',
+    stock: 100,
   },
   {
     id: 'chemises-116',
@@ -293,6 +320,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/337588a3c3de6a3d6b952391e86a9144.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Popeline rose poudré, col français. Une touche de douceur dans votre garde-robe.',
+    stock: 0,
   },
   {
     id: 'chemises-117',
@@ -303,6 +331,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/4e4b5ee067cb687207404adafed50cc1.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Satin noir, col officier. Pour les soirées où l\'élégance est de mise.',
+    stock: 2,
   },
   {
     id: 'chemises-118',
@@ -313,6 +342,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/69c7accbc1da8d24f0c01bdb9defcdcc.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Colombage vert sauge, coupe ajustée. La nature au service de votre style.',
+    stock: 3,
   },
   {
     id: 'chemises-119',
@@ -323,6 +353,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/6f130193eff90a53e9ff4417c57282c5.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Jean bleu indigo, col américain. Le casual chic dans sa plus belle expression.',
+    stock: 5,
   },
   {
     id: 'chemises-120',
@@ -333,6 +364,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/a2c35c2271fa30356baec3cc8aac4488.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Chambray bleu cobalt, boutons nacrés. La chemise qui passe du bureau au dîner.',
+    stock: 8,
   },
   {
     id: 'chemises-121',
@@ -343,6 +375,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/bd4fbf7249ab5a862c3615bc625e9a89.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Flanelle rouge bordeaux, col classique. La chaleur d\'une couleur audacieuse.',
+    stock: 12,
   },
   {
     id: 'chemises-122',
@@ -353,6 +386,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/d99c8d408332899db8f44214f7063f73.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Lin beige sable, manches retroussables. L\'été dans toute sa légèreté.',
+    stock: 20,
   },
   {
     id: 'chemises-123',
@@ -363,6 +397,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/dabc0b8cebb9dde330886df32f265815.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Oxford blanc neige, col boutonné. La pureté d\'un grand classique.',
+    stock: 50,
   },
   {
     id: 'chemises-124',
@@ -373,6 +408,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/dc1deeecfb85dd1a4e520f005fd82f3a.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Madame brodée or, détail fleuri. Quand la chemise devient bijou.',
+    stock: 100,
   },
   {
     id: 'chemises-125',
@@ -383,6 +419,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/eebc72dd8d4426ed29aac7beb60a0f1a.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Georgette motif floral, coupe fluide. Une touche romantique contemporaine.',
+    stock: 0,
   },
   {
     id: 'chemises-126',
@@ -393,6 +430,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/f8def7c3df67c07db64db6b11149aa1f.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Crêpe noir mat, col lavallière. L\'élégance féminine dans sa forme la plus pure.',
+    stock: 2,
   },
   {
     id: 'chemises-127',
@@ -403,6 +441,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/f9f1440ab273b2e14f4255ae9b6c31de.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Viscose fleurie, coupe légère. Le printemps sur vos épaules.',
+    stock: 3,
   },
   {
     id: 'chemises-128',
@@ -413,6 +452,7 @@ export const products: Product[] = [
     images: ['/images/chemises%20et%20hauts/fd918fce03bdba3f66560e980b54b9af.jpg'],
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Coton écru relax, coupe décontractée. Le confort sans compromis.',
+    stock: 5,
   },
   {
     id: 'accessoires-129',
@@ -422,6 +462,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/0605ea677dee28d64e6b2aeb2946a894.jpg'],
     description: 'Montre analogique boîtier doré, bracelet acier. Le temps précieux à votre poignet.',
+    stock: 8,
   },
   {
     id: 'accessoires-130',
@@ -431,6 +472,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/090898a94cebc7e7a2267d519e3b49dd.jpg'],
     description: 'Montre acier brossé, cadran noir. La robustesse élégante au quotidien.',
+    stock: 12,
   },
   {
     id: 'accessoires-131',
@@ -440,6 +482,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/1585676ccbbe2810a913914a35cc8a40.jpg'],
     description: 'Ceinture cuir véritable, boucle dorée. Le détail qui fait toute la différence.',
+    stock: 20,
   },
   {
     id: 'accessoires-132',
@@ -449,6 +492,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/2e042793ad4bcaf010275d0820802f33.jpg'],
     description: 'Ceinture cuir cognac, finition main. L\'élégance à la taille.',
+    stock: 50,
   },
   {
     id: 'accessoires-133',
@@ -458,6 +502,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/394bfe6502d6f39d374cda08c5369e5f.jpg'],
     description: 'Cravate soie tissée, motif ton sur ton. La signature du gentleman.',
+    stock: 100,
   },
   {
     id: 'accessoires-134',
@@ -467,6 +512,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/46c1ca4aaa247e242120a89823e042c5.jpg'],
     description: 'Cravate soie unie, tombé parfait. L\'indispensable du vestiaire formel.',
+    stock: 0,
   },
   {
     id: 'accessoires-135',
@@ -476,6 +522,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/477c0d3b9ce963d7a9645220e0173698.jpg'],
     description: 'Portefeuille cuir pleine fleur, 8 emplacements. L\'essentiel bien rangé.',
+    stock: 2,
   },
   {
     id: 'accessoires-136',
@@ -485,6 +532,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/5180658c4738d2c7da46b63a1885e36d.jpg'],
     description: 'Portefeuille cuir marron grainé. Le compagnon fidèle de vos poches.',
+    stock: 3,
   },
   {
     id: 'accessoires-137',
@@ -494,6 +542,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/5424b1ec2492ee90290cf67ef113bd3b.jpg'],
     description: 'Lunettes acier doré, verre bleu. Voir le monde en premium.',
+    stock: 5,
   },
   {
     id: 'accessoires-138',
@@ -503,6 +552,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/73753d6126178127cab801ead7874b41.jpg'],
     description: 'Lunettes écaille, monture italienne. Le détail rétro qui modernise.',
+    stock: 8,
   },
   {
     id: 'accessoires-139',
@@ -512,6 +562,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/746d09f6c523e1ca2d4948cbf6eb22fb.jpg'],
     description: 'Bague or fin, gravure possible. Un symbole d\'élégance au doigt.',
+    stock: 12,
   },
   {
     id: 'accessoires-140',
@@ -521,6 +572,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/87cf22a06aad2e9b4da19724c72d3bfa.jpg'],
     description: 'Bracelet cuir tressé, fermoir argent. Le brin de caractère au poignet.',
+    stock: 20,
   },
   {
     id: 'accessoires-141',
@@ -530,6 +582,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/8fd8b3648aa0bb3ecfad595657405b6d.jpg'],
     description: 'Boutons manchette or, forme carrée. Le détail qui distingue.',
+    stock: 50,
   },
   {
     id: 'accessoires-142',
@@ -539,6 +592,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/aee23ca485c09d488422ac65e668da20.jpg'],
     description: 'Écharpe cachemire, franges. Le luxe qui réchauffe.',
+    stock: 100,
   },
   {
     id: 'accessoires-143',
@@ -548,6 +602,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/b673b5bf91b66ccad84798ec666ff7cb.jpg'],
     description: 'Écharpe laine bordeaux, tissage large. La couleur de l\'automne.',
+    stock: 0,
   },
   {
     id: 'accessoires-144',
@@ -557,6 +612,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/c9569717c3277fc248e742142f013b57.jpg'],
     description: 'Gants cuir doublés soie, coutures apparentes. Le toucher du luxe.',
+    stock: 2,
   },
   {
     id: 'accessoires-145',
@@ -566,6 +622,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/d1b7f85013c4c7d49b56874e5eef4e74.jpg'],
     description: 'Gants cuir marron, doublure laine. La protection élégante.',
+    stock: 3,
   },
   {
     id: 'accessoires-146',
@@ -575,6 +632,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/d7a43f4da2e0956cbda7b82c2c10524e.jpg'],
     description: 'Sacoche cuir, bandoulière ajustable. Le compagnon du quotidien.',
+    stock: 5,
   },
   {
     id: 'accessoires-147',
@@ -584,6 +642,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/df6e78385ba891a1a7f744ef47197d35.jpg'],
     description: 'Sacoche toile, finitions cuir. Le décontracté chic.',
+    stock: 8,
   },
   {
     id: 'accessoires-148',
@@ -593,6 +652,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/e175771da98be65ff8edba6e1fcff8a2.jpg'],
     description: 'Casquette lin, bords courts. L\'accessoire décontracté du gentleman.',
+    stock: 12,
   },
   {
     id: 'accessoires-149',
@@ -602,6 +662,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/e2fa2000513687009e07232c619744a5.jpg'],
     description: 'Casquette tweed, motif à chevrons. Le classique revisité.',
+    stock: 20,
   },
   {
     id: 'accessoires-150',
@@ -611,6 +672,7 @@ export const products: Product[] = [
     currency: 'FCFA',
     images: ['/images/Accessoires%20Montres%20.%20Ceintures/fc5fa8fd092b74eae86562c2f09ae281.jpg'],
     description: 'Chapeau fedora, bande noire. L\'aura d\'un autre âge.',
+    stock: 50,
   },
   {
     id: 'chaussures-151',
@@ -621,6 +683,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/069e095ff38fa7c475a587897df76b7b.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Derby cuir marron, semelle cuir. Le classique polyvalent par excellence.',
+    stock: 100,
   },
   {
     id: 'chaussures-152',
@@ -631,6 +694,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/0ea599aefb5b9c711d4b2563b9343cf2.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Richelieu noir, finition vernie. La chaussure du pouvoir.',
+    stock: 0,
   },
   {
     id: 'chaussures-153',
@@ -641,6 +705,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/15e0bb75c3608e85b330b6382c0b9621.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Oxford cuir noir, laçage fermé. L\'indémodable des grandes occasions.',
+    stock: 2,
   },
   {
     id: 'chaussures-154',
@@ -651,6 +716,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/169dd5438a3087ee4a9258928b7d3d34.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Oxford cognac, cuir pleine fleur. La patine du temps.',
+    stock: 3,
   },
   {
     id: 'chaussures-155',
@@ -661,6 +727,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/228d5f06f0dfa7214ffdcf4287a9a13b.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Sneaker cuir blanc, semelle crantée. Le casual chic redéfini.',
+    stock: 5,
   },
   {
     id: 'chaussures-156',
@@ -671,6 +738,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/26d8a762047007b77172a7eb3913bfc7.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Sneaker cuir noir, détails dorés. L\'élégance urbaine.',
+    stock: 8,
   },
   {
     id: 'chaussures-157',
@@ -681,6 +749,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/384c636642d3aced34c0a5d6905d8b75.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Mocassin cuir marron, glands. Le weekend bien chaussé.',
+    stock: 12,
   },
   {
     id: 'chaussures-158',
@@ -691,6 +760,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/3d37c31d1e71ae04f4fb562a1bee8fd9.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Mocassin cuir noir, style penny. L\'élégance sans effort.',
+    stock: 20,
   },
   {
     id: 'chaussures-159',
@@ -701,6 +771,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/40755777fafbbfcd6cc02a517d68d428.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Bottine cheville noire, fermeture éclair. Le style qui monte.',
+    stock: 50,
   },
   {
     id: 'chaussures-160',
@@ -711,6 +782,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/4fbd7cf46f05be014a2b3c6688687422.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Bottine cuir vieilli, patine artisanale. Le caractère à vos pieds.',
+    stock: 100,
   },
   {
     id: 'chaussures-161',
@@ -721,6 +793,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/5043349814a66f3849748da10ef92f64.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Botte daim camel, semelle crêpe. L\'aventure élégante.',
+    stock: 0,
   },
   {
     id: 'chaussures-162',
@@ -731,6 +804,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/507c11dd5cae613163d93dc9ceb82305.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Botte noire, doublure laine. Le froid n\'a qu\'à bien se tenir.',
+    stock: 2,
   },
   {
     id: 'chaussures-163',
@@ -741,6 +815,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/56839b97054984031dc2678aba9972f8.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Espadrille lin beige, semelle corde. L\'été dans toute sa simplicité.',
+    stock: 3,
   },
   {
     id: 'chaussures-164',
@@ -751,6 +826,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/57a5934441ef8a6c582a4a2e95528042.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Espadrille toile bleue, semelle naturelle. La décontraction estivale.',
+    stock: 5,
   },
   {
     id: 'chaussures-165',
@@ -761,6 +837,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/5b01e19b15a1f7e9ece0355cf9c1cfb2.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Sandale cuir marron, deux brides. La respirabilité élégante.',
+    stock: 8,
   },
   {
     id: 'chaussures-166',
@@ -771,6 +848,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/6c623319c3a469448c7900ddba697202.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Sandale noire, cuir souple. Le pied libre et chic.',
+    stock: 12,
   },
   {
     id: 'chaussures-167',
@@ -781,6 +859,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/6d7e8f36064c76cb3aaa9d044baf70a7.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Loafer cuir noir, mors doré. L\'élégance à pas feutrés.',
+    stock: 20,
   },
   {
     id: 'chaussures-168',
@@ -791,6 +870,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/710968389609e90b94acbd974953b0b4.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Loafer cuir cognac, style belge. Le confort d\'une pantoufle chic.',
+    stock: 50,
   },
   {
     id: 'chaussures-169',
@@ -801,6 +881,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/7722c57d39f08e1aff33dba91d124a4a.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Tennis cuir blanc, bande verte. Le sportswear de luxe.',
+    stock: 100,
   },
   {
     id: 'chaussures-170',
@@ -811,6 +892,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/77518818bbf6dd281114518fe3303fd0.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Tennis cuir noir, semelle blanche. Le contraste parfait.',
+    stock: 0,
   },
   {
     id: 'chaussures-171',
@@ -821,6 +903,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/7a3643df989dc53765958901257b5ef9.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Basket montante blanche, lacets larges. Le streetwear premium.',
+    stock: 2,
   },
   {
     id: 'chaussures-172',
@@ -831,6 +914,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/7e49ddc04b0ec99275b2f5a352d373d8.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Basket montante noire, cuir mat. L\'élégance rebelle.',
+    stock: 3,
   },
   {
     id: 'chaussures-173',
@@ -841,6 +925,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/8033a49a1af88a4e4b3e22abd2795173.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Chukka daim fauve, deux oeillets. La botte décontractée.',
+    stock: 5,
   },
   {
     id: 'chaussures-174',
@@ -851,6 +936,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/8109a7da2ea2b519626ca24df9be6166.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Chukka daim gris, semelle crêpe. Le confort stylé.',
+    stock: 8,
   },
   {
     id: 'chaussures-175',
@@ -861,6 +947,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/833cd2d34168ffca013032743a5244d3.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Mocassin driver cuir, picots. La conduite en élégance.',
+    stock: 12,
   },
   {
     id: 'chaussures-176',
@@ -871,6 +958,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/8ac558fe3d934fd01ddbc115848867c4.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Mocassin driver suède, semelle fine. La ville à vos pieds.',
+    stock: 20,
   },
   {
     id: 'chaussures-177',
@@ -881,6 +969,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/90de421e6af2cae76e1bfea101a4855f.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Derby daim bleu, semelle cuir. L\'originalité maîtrisée.',
+    stock: 50,
   },
   {
     id: 'chaussures-178',
@@ -891,6 +980,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/a0d1b677a8598bbfa8e8399873f56907.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Derby daim camel, laçage ouvert. Le chic décontracté.',
+    stock: 100,
   },
   {
     id: 'chaussures-179',
@@ -901,6 +991,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/acdf6a15f1c0fcc094d9b9beead3bdf9.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Bottillon lacé noir, cuir lisse. Le caractère à la cheville.',
+    stock: 0,
   },
   {
     id: 'chaussures-180',
@@ -911,6 +1002,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/af8988f60161559ee2b919376dd42077.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Bottillon cuir marron, style work. L\'élégance robuste.',
+    stock: 2,
   },
   {
     id: 'chaussures-181',
@@ -921,6 +1013,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/bce56949283aefd207752b946992883e.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Sneakers mode noire, plateforme. La tendance en hauteur.',
+    stock: 3,
   },
   {
     id: 'chaussures-182',
@@ -931,6 +1024,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/bd50cc18c0a018bf889ed9787aeaa6c7.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Sneakers mode beige, semelle épaisse. Le confort stylé.',
+    stock: 5,
   },
   {
     id: 'chaussures-183',
@@ -941,6 +1035,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/c4771d9a98d3c30525c6e790700620e7.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Escarpin cuir noir, talon fin. La puissance au féminin.',
+    stock: 8,
   },
   {
     id: 'chaussures-184',
@@ -951,6 +1046,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/c863e0e4b1d595b9a9fa8b9914e07df2.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Escarpin beige, talon bloc. L\'élégance stable.',
+    stock: 12,
   },
   {
     id: 'chaussures-185',
@@ -961,6 +1057,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/ca2f48097be2db9df8c3341c83b44515.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Mule cuir blanc, bout pointu. La touche mode.',
+    stock: 20,
   },
   {
     id: 'chaussures-186',
@@ -971,6 +1068,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/eb28a5536c30c9e9b6e633ae165f015a.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Mule cuir noir, semelleplate. Le confort chic.',
+    stock: 50,
   },
   {
     id: 'chaussures-187',
@@ -981,6 +1079,7 @@ export const products: Product[] = [
     images: ['/images/chaussures%20et%20sneakers/f3c6883a105fb06145e63a4e09c0d974.jpg'],
     sizes: ['39', '40', '41', '42', '43', '44'],
     description: 'Tong cuir marron, bride unique. L\'été minimaliste.',
+    stock: 100,
   },
   {
     id: 'pantalons-188',
@@ -991,6 +1090,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/06954256aceefffaf89dbe3887fa6b38.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Slim noir, coupe haute, tissu stretch. La base du vestiaire masculin.',
+    stock: 0,
   },
   {
     id: 'pantalons-189',
@@ -1001,6 +1101,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/0b7bce24aa929d735d579f7dfdbd5960.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Chino beige sable, coupe droite. L\'indispensable du dressing.',
+    stock: 2,
   },
   {
     id: 'pantalons-190',
@@ -1011,6 +1112,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/1d7d635d6ade968c8e728c80387d2a00.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Taille haute bleu nuit, plis devant. L\'élégance d\'une autre époque.',
+    stock: 3,
   },
   {
     id: 'pantalons-191',
@@ -1021,6 +1123,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/6fc0c63e2517cedb9718e1c48a34a374.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Chino vert olive, coupe ajustée. Le militaire chic.',
+    stock: 5,
   },
   {
     id: 'pantalons-192',
@@ -1031,6 +1134,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/77b2a7e02cd4785cb8a9dac64f01de1c.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Coupe droite gris chiné, pinces. Le pantalon qui va partout.',
+    stock: 8,
   },
   {
     id: 'pantalons-193',
@@ -1041,6 +1145,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/7bbdf01e4bd0a9a49d30087b7cc6e0b6.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Carreau prince de Galles, coupe large. Le retour du chic britannique.',
+    stock: 12,
   },
   {
     id: 'pantalons-194',
@@ -1051,6 +1156,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/846aa17fa1b71d4559b49222c9ed3f7f.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Bordeaux, coupe slim. L\'audace maîtrisée.',
+    stock: 20,
   },
   {
     id: 'pantalons-195',
@@ -1061,6 +1167,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/9afdba713b3f6094cfef922590beb47d.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Lin écru, coupe large. La légèreté estivale.',
+    stock: 50,
   },
   {
     id: 'pantalons-196',
@@ -1071,6 +1178,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/aaf51272803ee6b270670501bae149bc.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Smoking noir, bande satin. La distinction jusqu\'au bout.',
+    stock: 100,
   },
   {
     id: 'pantalons-197',
@@ -1081,6 +1189,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/b0b36797bc476c1cb410c923f87d5f5a.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Blanc cassé, chino coupe droite. La pureté d\'un classique.',
+    stock: 0,
   },
   {
     id: 'pantalons-198',
@@ -1091,6 +1200,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/c994fe028445b80c05cf2f30860e28ea.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Denim indigo, slim brut. Le jean de caractère.',
+    stock: 2,
   },
   {
     id: 'pantalons-199',
@@ -1101,6 +1211,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/ced9ed400acdc11e846a1548aa4796b0.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Bleu ciel, chino coupe ajustée. La fraîcheur au quotidien.',
+    stock: 3,
   },
   {
     id: 'pantalons-200',
@@ -1111,6 +1222,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/de27e63fc05ded07e6990abe94127f86.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Tweed gris, coupe droite. L\'élégance campagne.',
+    stock: 5,
   },
   {
     id: 'pantalons-201',
@@ -1121,6 +1233,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/e11fa69e1828648f3c7a08f9e623732e.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Flanelle noire, coupe large. Le confort du luxe.',
+    stock: 8,
   },
   {
     id: 'pantalons-202',
@@ -1131,6 +1244,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/e2405b90dcd2e1a8cc7a0c51cf2c0ae9.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Beige doré, chino coupe slim. La lumière à vos jambes.',
+    stock: 12,
   },
   {
     id: 'pantalons-203',
@@ -1141,6 +1255,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/e5fd7f1497e6a5f002eff7dbb877db3d.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Pinacle noir, coupe fuselée. Le summum de l\'élégance.',
+    stock: 20,
   },
   {
     id: 'pantalons-204',
@@ -1151,6 +1266,7 @@ export const products: Product[] = [
     images: ['/images/pantalons%20Slim%20.%20Chino/f8d17312a0b76f699251288fc209309d.jpg'],
     sizes: ['36', '38', '40', '42', '44'],
     description: 'Plissé beige, taille haute. L\'aisance d\'un grand couturier.',
+    stock: 50,
   },
 ]
 

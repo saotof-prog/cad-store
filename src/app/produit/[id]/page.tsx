@@ -4,10 +4,11 @@ import { useState } from 'react'
 import { useParams } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ChevronLeft, ShoppingBag, Check, Shield, Truck, RotateCcw, Heart, MessageCircle } from 'lucide-react'
+import { ChevronLeft, ShoppingBag, Check, Shield, Truck, RotateCcw, Heart, MessageCircle, AlertTriangle } from 'lucide-react'
 import { products, formatPrice } from '@/lib/products'
 import { ProductCard } from '@/components/ui/ProductCard'
 import { useStore } from '@/lib/store'
+import { getEffectiveStock, getStockStatus, getStockLabel } from '@/lib/stock'
 import { clsx } from 'clsx'
 
 export default function ProduitPage() {
@@ -15,9 +16,14 @@ export default function ProduitPage() {
   const product = products.find(p => p.id === params.id)
   const [selectedSize, setSelectedSize] = useState<string | undefined>(product?.sizes?.[0])
   const [added, setAdded] = useState(false)
-  const { addToCart, toggleWishlist, isInWishlist } = useStore()
+  const { addToCart, toggleWishlist, isInWishlist, stockOverrides } = useStore()
   const inWishlist = product ? isInWishlist(product.id) : false
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '221775844772'
+
+  const stock = product ? getEffectiveStock(product.id, stockOverrides) : 0
+  const stockStatus = getStockStatus(stock)
+  const stockLabel = getStockLabel(stock)
+  const isOutOfStock = stockStatus === 'out'
 
   if (!product) {
     return (
@@ -64,11 +70,17 @@ export default function ProduitPage() {
                 className="object-cover object-center"
                 priority
               />
-              {(product.badge || product.isNew) && (
-                <div className="absolute top-6 left-6 z-10">
+              <div className="absolute top-6 left-6 z-10 flex flex-col gap-2">
+                {(product.badge || product.isNew) && (
                   <span className="badge-or">{product.isNew ? 'Nouveau' : product.badge}</span>
-                </div>
-              )}
+                )}
+                {isOutOfStock && (
+                  <span className="badge-or" style={{ background: '#6B1E3A' }}>Rupture de stock</span>
+                )}
+                {stockStatus === 'low' && (
+                  <span className="badge-or" style={{ background: '#A07A2E', color: '#F7F3EC' }}>Stock limité</span>
+                )}
+              </div>
             </div>
 
             <div className="flex flex-col justify-center">
@@ -86,6 +98,16 @@ export default function ProduitPage() {
               <p className="font-sans text-gris text-sm font-light leading-relaxed mt-8">
                 {product.description}
               </p>
+
+              {stockLabel && (
+                <div className={clsx(
+                  'flex items-center gap-2 mt-6 px-4 py-3 border text-xs font-sans font-medium uppercase tracking-widest',
+                  isOutOfStock ? 'border-bordeaux/30 text-bordeaux bg-bordeaux/5' : 'border-or-profond/30 text-or-profond bg-or-profond/5'
+                )}>
+                  <AlertTriangle size={14} />
+                  <span>{stockLabel}</span>
+                </div>
+              )}
 
               {product.sizes && product.sizes.length > 0 && (
                 <div className="mt-10">
@@ -115,12 +137,17 @@ export default function ProduitPage() {
                 <div className="flex gap-3">
                   <button
                     onClick={handleAdd}
+                    disabled={isOutOfStock}
                     className={clsx(
                       'flex-1 py-4 text-label flex items-center justify-center gap-3 transition-all duration-500',
-                      added ? 'bg-bordeaux text-ivoire' : 'bg-encre text-ivoire hover:bg-or'
+                      isOutOfStock
+                        ? 'bg-gris/20 text-gris/60 cursor-not-allowed'
+                        : added ? 'bg-bordeaux text-ivoire' : 'bg-encre text-ivoire hover:bg-or'
                     )}
                   >
-                    {added ? (
+                    {isOutOfStock ? (
+                      <><AlertTriangle size={16} /> Indisponible</>
+                    ) : added ? (
                       <><Check size={16} /> Ajouté au panier</>
                     ) : (
                       <><ShoppingBag size={16} /> Ajouter au panier</>

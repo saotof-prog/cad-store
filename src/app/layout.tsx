@@ -5,7 +5,8 @@ import { Navbar }       from '@/components/layout/Navbar'
 import { Footer }       from '@/components/layout/Footer'
 import { CartPanel }    from '@/components/layout/CartPanel'
 import { CustomCursor } from '@/components/ui/CustomCursor'
-import { Analytics } from '@/components/ui/Analytics'
+import { Analytics }     from '@/components/ui/Analytics'
+import { AdminAccess }    from '@/components/ui/AdminAccess'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -86,6 +87,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* Curseur custom (desktop uniquement) */}
         <CustomCursor />
+
+        {/* Accès admin secret */}
+        <AdminAccess />
 
         {/* Analytics */}
         <Analytics />
